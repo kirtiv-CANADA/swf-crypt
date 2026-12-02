@@ -1,4 +1,4 @@
-import { useState } from 'react';
+ï»¿import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
@@ -94,11 +94,11 @@ export function ReviewPage() {
                       {item.title}
                     </Link>
                     <div className="mt-1 text-xs text-slate-400">
-                      Author: {item.author || 'Unknown'} {item.year ? `(${item.year})` : ''} • License:{' '}
-                      {item.license} • Source: {item.source}
+                      Author: {item.author || 'Unknown'} {item.year ? `(${item.year})` : ''} ï¿½ License:{' '}
+                      {item.license} ï¿½ Source: {item.source}
                     </div>
                     <div className="mt-1 text-xs text-slate-500">
-                      Uploader: {item.ownerEmail || 'N/A'} • Job: {item.state ?? 'None'} • Verdict:{' '}
+                      Uploader: {item.ownerEmail || 'N/A'} ï¿½ Job: {item.state ?? 'None'} ï¿½ Verdict:{' '}
                       <span className="text-amber-300">{item.verdict ?? 'Pending'}</span> (
                       {item.actionScript ?? 'AS: ?'})
                     </div>

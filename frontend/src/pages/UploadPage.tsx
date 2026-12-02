@@ -1,4 +1,4 @@
-import { useState } from 'react';
+ï»¿import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
@@ -161,12 +161,12 @@ export function UploadPage() {
               <div className="rounded-xl border border-emerald-700/60 bg-emerald-950/40 p-4 text-xs text-emerald-200 space-y-1">
                 <div className="font-semibold text-sm">
                   {lastUpload.duplicate
-                    ? 'Duplicate SHA-256 Detected — Existing Record Returned'
+                    ? 'Duplicate SHA-256 Detected ï¿½ Existing Record Returned'
                     : 'Upload Queued for Autopsy'}
                 </div>
                 <div>
-                  ID: <span className="font-mono">{lastUpload.id}</span> • Status:{' '}
-                  <span className="font-semibold">{lastUpload.status}</span> • Job:{' '}
+                  ID: <span className="font-mono">{lastUpload.id}</span> ï¿½ Status:{' '}
+                  <span className="font-semibold">{lastUpload.status}</span> ï¿½ Job:{' '}
                   <span className="font-mono">{lastUpload.state ?? 'N/A'}</span>
                 </div>
                 <div className="pt-1">
@@ -209,7 +209,7 @@ export function UploadPage() {
                 </div>
                 <div className="text-slate-400">
                   Job: <span className="font-mono text-slate-200">{item.state ?? 'None'}</span>
-                  {item.verdict ? ` • Verdict: ${item.verdict}` : ''}
+                  {item.verdict ? ` ï¿½ Verdict: ${item.verdict}` : ''}
                 </div>
                 {item.lastError && <div className="text-rose-300">Error: {item.lastError}</div>}
               </div>
