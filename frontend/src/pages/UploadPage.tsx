@@ -194,7 +194,7 @@ export function UploadPage() {
             <p className="text-xs text-slate-400">No uploads yet in this session.</p>
           )}
           <div className="space-y-3">
-            {myFileItems.map((item) => (
+            {myFileItems.map((item: any) => (
               <div
                 key={item.id}
                 className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs space-y-1.5"

@@ -76,7 +76,7 @@ export function ReviewPage() {
         )}
 
         <div className="space-y-4">
-          {pendingItems.map((item) => {
+          {pendingItems.map((item: any) => {
             const noteValue = notes[item.id] ?? '';
             const busy = approveMutation.isPending || rejectMutation.isPending;
 
