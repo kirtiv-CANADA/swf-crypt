@@ -1,4 +1,4 @@
-ï»¿import { useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
@@ -15,8 +15,8 @@ export function ReviewPage() {
     queryFn: () => listPendingReview(),
   });
 
-  const pendingItems = Array.isArray(pendingQuery.data?.items)
-    ? pendingQuery.data.items
+  const pendingItems = Array.isArray(pendingQuery.data?.data)
+    ? pendingQuery.data.data
     : Array.isArray((pendingQuery.data as { data?: unknown[] } | undefined)?.data)
       ? (pendingQuery.data as { data: unknown[] }).data
       : [];
@@ -94,11 +94,11 @@ export function ReviewPage() {
                       {item.title}
                     </Link>
                     <div className="mt-1 text-xs text-slate-400">
-                      Author: {item.author || 'Unknown'} {item.year ? `(${item.year})` : ''} â€¢ License:{' '}
-                      {item.license} â€¢ Source: {item.source}
+                      Author: {item.author || 'Unknown'} {item.year ? `(${item.year})` : ''} • License:{' '}
+                      {item.license} • Source: {item.source}
                     </div>
                     <div className="mt-1 text-xs text-slate-500">
-                      Uploader: {item.ownerEmail || 'N/A'} â€¢ Job: {item.state ?? 'None'} â€¢ Verdict:{' '}
+                      Uploader: {item.ownerEmail || 'N/A'} • Job: {item.state ?? 'None'} • Verdict:{' '}
                       <span className="text-amber-300">{item.verdict ?? 'Pending'}</span> (
                       {item.actionScript ?? 'AS: ?'})
                     </div>

@@ -1,4 +1,4 @@
-ï»¿import { useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
@@ -45,8 +45,8 @@ export function UploadPage() {
       void queryClient.invalidateQueries({ queryKey: ['my-files'] });
     },
   });
-  const myFileItems = Array.isArray(myFilesQuery.data?.items)
-    ? myFilesQuery.data.items
+  const myFileItems = Array.isArray(myFilesQuery.data?.data)
+    ? myFilesQuery.data.data
     : Array.isArray((myFilesQuery.data as { data?: unknown[] } | undefined)?.data)
       ? (myFilesQuery.data as { data: unknown[] }).data
       : [];
@@ -161,12 +161,12 @@ export function UploadPage() {
               <div className="rounded-xl border border-emerald-700/60 bg-emerald-950/40 p-4 text-xs text-emerald-200 space-y-1">
                 <div className="font-semibold text-sm">
                   {lastUpload.duplicate
-                    ? 'Duplicate SHA-256 Detected â€” Existing Record Returned'
+                    ? 'Duplicate SHA-256 Detected — Existing Record Returned'
                     : 'Upload Queued for Autopsy'}
                 </div>
                 <div>
-                  ID: <span className="font-mono">{lastUpload.id}</span> â€¢ Status:{' '}
-                  <span className="font-semibold">{lastUpload.status}</span> â€¢ Job:{' '}
+                  ID: <span className="font-mono">{lastUpload.id}</span> • Status:{' '}
+                  <span className="font-semibold">{lastUpload.status}</span> • Job:{' '}
                   <span className="font-mono">{lastUpload.state ?? 'N/A'}</span>
                 </div>
                 <div className="pt-1">
@@ -209,7 +209,7 @@ export function UploadPage() {
                 </div>
                 <div className="text-slate-400">
                   Job: <span className="font-mono text-slate-200">{item.state ?? 'None'}</span>
-                  {item.verdict ? ` â€¢ Verdict: ${item.verdict}` : ''}
+                  {item.verdict ? ` • Verdict: ${item.verdict}` : ''}
                 </div>
                 {item.lastError && <div className="text-rose-300">Error: {item.lastError}</div>}
               </div>
