@@ -22,6 +22,13 @@ import type {
 
 const TOKEN_STORAGE_KEY = 'swfcrypt_bearer_token';
 const DEMO_MODE_KEY = 'swfcrypt_force_demo';
+const RAW_API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
+const API_BASE_URL = RAW_API_BASE_URL.trim().replace(/\/+$/, '');
+
+export function apiUrl(path: string): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return API_BASE_URL ? `${API_BASE_URL}${normalizedPath}` : normalizedPath;
+}
 
 export class ApiError extends Error {
   status: number;
@@ -83,7 +90,7 @@ async function requestJson<T>(
   }
 
   try {
-    const res = await fetch(path, {
+    const res = await fetch(apiUrl(path), {
       ...init,
       headers: buildHeaders(init?.headers, Boolean(init?.body && !(init.body instanceof FormData))),
     });
@@ -116,7 +123,7 @@ async function requestJson<T>(
 }
 
 export async function loginWithPassword(email: string, password: string): Promise<{ accessToken: string; usedDemo: boolean }> {
-  const res = await fetch('/api/auth/login', {
+  const res = await fetch(apiUrl('/api/auth/login'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
@@ -181,7 +188,7 @@ export function getFileDetail(id: string): Promise<{ data: FileDetailDto; usedDe
 }
 
 export function getFileContentUrl(id: string): string {
-  return `/api/files/${encodeURIComponent(id)}/content`;
+  return apiUrl(`/api/files/${encodeURIComponent(id)}/content`);
 }
 
 export function listMyFiles(): Promise<{ data: MyFileDto[]; usedDemo: boolean }> {
@@ -206,7 +213,7 @@ export async function uploadSwfFile(formData: FormData): Promise<{ data: UploadR
   }
 
   try {
-    const res = await fetch('/api/files', {
+    const res = await fetch(apiUrl('/api/files'), {
       method: 'POST',
       headers: buildHeaders(undefined, false),
       body: formData,
@@ -306,5 +313,3 @@ export function listAdminAudit(page = 1, pageSize = 20): Promise<{ data: PagedRe
     })
   );
 }
-
-
