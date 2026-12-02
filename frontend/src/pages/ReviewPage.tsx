@@ -15,7 +15,7 @@ export function ReviewPage() {
     queryFn: () => listPendingReview(),
   });
 
-  const pendingItems: PendingFileDto[] = Array.isArray(pendingQuery.data?.data)
+  const pendingItems = Array.isArray(pendingQuery.data?.data)
     ? pendingQuery.data.data
     : Array.isArray((pendingQuery.data as { data?: unknown[] } | undefined)?.data)
       ? (pendingQuery.data as { data: unknown[] }).data

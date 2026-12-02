@@ -45,7 +45,7 @@ export function UploadPage() {
       void queryClient.invalidateQueries({ queryKey: ['my-files'] });
     },
   });
-  const myFileItems: MyFileDto[] = Array.isArray(myFilesQuery.data?.data)
+  const myFileItems = Array.isArray(myFilesQuery.data?.data)
     ? myFilesQuery.data.data
     : Array.isArray((myFilesQuery.data as { data?: unknown[] } | undefined)?.data)
       ? (myFilesQuery.data as { data: unknown[] }).data
