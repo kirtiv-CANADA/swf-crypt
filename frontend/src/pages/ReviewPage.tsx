@@ -15,26 +15,38 @@ export function ReviewPage() {
     queryFn: () => listPendingReview(),
   });
 
-  const pendingItems = Array.isArray(pendingQuery.data?.data)
-    ? pendingQuery.data.data
-    : Array.isArray((pendingQuery.data as { data?: unknown[] } | undefined)?.data)
-      ? (pendingQuery.data as { data: unknown[] }).data
-      : [];
+  const pendingItems = Array.isArray(pendingQuery.data?.data) ? pendingQuery.data.data : [];
+
+  const refreshQueueAndGallery = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['review-pending'] }),
+      queryClient.invalidateQueries({ queryKey: ['files'] }),
+    ]);
+  };
 
   const approveMutation = useMutation({
     mutationFn: ({ id, note }: { id: string; note?: string }) => approveReviewFile(id, note),
-    onSuccess: (_, vars) => {
+    onSuccess: async (_, vars) => {
       setFeedback(`Approved item ${vars.id}.`);
-      void queryClient.invalidateQueries({ queryKey: ['review-pending'] });
-      void queryClient.invalidateQueries({ queryKey: ['files'] });
+      setNotes((prev) => {
+        const next = { ...prev };
+        delete next[vars.id];
+        return next;
+      });
+      await refreshQueueAndGallery();
     },
   });
 
   const rejectMutation = useMutation({
     mutationFn: ({ id, note }: { id: string; note: string }) => rejectReviewFile(id, note),
-    onSuccess: (_, vars) => {
+    onSuccess: async (_, vars) => {
       setFeedback(`Rejected item ${vars.id}.`);
-      void queryClient.invalidateQueries({ queryKey: ['review-pending'] });
+      setNotes((prev) => {
+        const next = { ...prev };
+        delete next[vars.id];
+        return next;
+      });
+      await refreshQueueAndGallery();
     },
   });
 
@@ -94,11 +106,11 @@ export function ReviewPage() {
                       {item.title}
                     </Link>
                     <div className="mt-1 text-xs text-slate-400">
-                      Author: {item.author || 'Unknown'} {item.year ? `(${item.year})` : ''} � License:{' '}
-                      {item.license} � Source: {item.source}
+                      Author: {item.author || 'Unknown'} {item.year ? `(${item.year})` : ''} • License:{' '}
+                      {item.license} • Source: {item.source}
                     </div>
                     <div className="mt-1 text-xs text-slate-500">
-                      Uploader: {item.ownerEmail || 'N/A'} � Job: {item.state ?? 'None'} � Verdict:{' '}
+                      Uploader: {item.ownerEmail || 'N/A'} • Job: {item.state ?? 'None'} • Verdict:{' '}
                       <span className="text-amber-300">{item.verdict ?? 'Pending'}</span> (
                       {item.actionScript ?? 'AS: ?'})
                     </div>
@@ -149,6 +161,3 @@ export function ReviewPage() {
     </Layout>
   );
 }
-
-
-

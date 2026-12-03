@@ -9,6 +9,12 @@ interface RufflePlayerElement extends HTMLElement {
   load?: (options: string | { url: string; allowScriptAccess?: boolean }) => Promise<void> | void;
 }
 
+interface RuffleConfig {
+  publicPath?: string;
+  polyfills?: boolean;
+  autoplay?: 'auto' | 'on' | 'off';
+}
+
 interface RufflePublicApi {
   newest?: () => { createPlayer?: () => RufflePlayerElement };
   createPlayer?: () => RufflePlayerElement;
@@ -16,18 +22,26 @@ interface RufflePublicApi {
 
 declare global {
   interface Window {
-    RufflePlayer?: RufflePublicApi;
+    RufflePlayer?: RuffleConfig | RufflePublicApi;
     __swfCryptRuffleScriptPromise?: Promise<void>;
   }
 }
 
 function loadRuffleScript(): Promise<void> {
-  if (window.RufflePlayer) {
+  const existingApi = window.RufflePlayer as RufflePublicApi | undefined;
+  if (existingApi && (typeof existingApi.newest === 'function' || typeof existingApi.createPlayer === 'function')) {
     return Promise.resolve();
   }
   if (window.__swfCryptRuffleScriptPromise) {
     return window.__swfCryptRuffleScriptPromise;
   }
+
+  window.RufflePlayer = {
+    ...(typeof window.RufflePlayer === 'object' && window.RufflePlayer !== null ? window.RufflePlayer : {}),
+    publicPath: '/ruffle/',
+    polyfills: false,
+    autoplay: 'on',
+  };
 
   window.__swfCryptRuffleScriptPromise = new Promise<void>((resolve, reject) => {
     const existing = document.querySelector<HTMLScriptElement>('script[data-ruffle-loader="true"]');
@@ -83,7 +97,7 @@ export function RufflePlayer({ swfUrl, title }: RufflePlayerProps) {
       .then(async () => {
         if (cancelled) return;
 
-        const api = window.RufflePlayer;
+        const api = window.RufflePlayer as RufflePublicApi | undefined;
         const factory = api?.newest?.() ?? api;
         const player = factory?.createPlayer?.();
 
@@ -168,4 +182,3 @@ export function RufflePlayer({ swfUrl, title }: RufflePlayerProps) {
     </div>
   );
 }
-
